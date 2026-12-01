@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets &amp; Preise – KiezBite 2027 Streetfood-Festival</title>
+  <meta name="description" content="Preise für Studierende und reguläre Gäste sowie Reservierungsformular für KiezBite 2027 am 12. Juni 2027.">
+  <link rel="icon" href="kiezbite-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="kiezbite-logo.svg" alt="KiezBite 2027 Logo" width="32" height="32">
+        <span>KiezBite 2027</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="programm.html">Programm</a></li>
+          <li><a href="story.html">Story</a></li>
+          <li><a href="tickets.html" aria-current="page">Tickets</a></li>
+          <li><a href="infos.html">Infos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hauptinhalt" class="container">
+    <section class="section-block" aria-labelledby="preise-titel">
+      <span class="sticker-tag">Faire Konditionen</span>
+      <h1 id="preise-titel">Tickets &amp; Preise für KiezBite 2027</h1>
+      <p>
+        Der Grund-Eintritt am <time datetime="2027-06-12">12. Juni 2027</time> bleibt bewusst niedrig, damit
+        möglichst viele Studierende teilnehmen können. Mit dem Probierpass sicherst du dir zusätzlich
+        Vergünstigungen an den teilnehmenden Ständen.
+      </p>
+
+      <h2>Preisübersicht</h2>
+      <div class="grid-3">
+        <article class="mini-box">
+          <h3>Studierenden-Ticket</h3>
+          <p><strong>4,00 €</strong></p>
+          <p>Gültig mit gültigem Studierendenausweis (Hochschule, Universität oder Akademie).</p>
+        </article>
+        <article class="mini-box">
+          <h3>Reguläres Tagesticket</h3>
+          <p><strong>7,00 €</strong></p>
+          <p>Für Freund:innen, Alumni und alle Gäste ohne Studierendenausweis.</p>
+        </article>
+        <article class="mini-box">
+          <h3>WG-Probier-Bundle (4×)</h3>
+          <p><strong>14,00 €</strong></p>
+          <p>Vier Studierenden-Tickets inklusive Collage-Zine und vier Probier-Tokens.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="form-titel">
+      <h2 id="form-titel">Ticket reservieren</h2>
+      <p>Felder mit Stern (*) sind Pflichtfelder. Nach dem Absenden erhältst du eine Bestätigung auf der Seite.</p>
+
+      <form class="form-grid" id="ticket-formular" action="tickets.html" method="post">
+        <div class="field">
+          <label for="vor-nachname">Name *</label>
+          <input id="vor-nachname" name="name" type="text" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="e-mail">E-Mail-Adresse *</label>
+          <input id="e-mail" name="email" type="email" required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="ticket-art">Ticketvariante *</label>
+          <select id="ticket-art" name="ticket_art" required>
+            <option value="">Bitte auswählen</option>
+            <option value="studierende">Studierenden-Ticket (4,00 €)</option>
+            <option value="regulaer">Reguläres Tagesticket (7,00 €)</option>
+            <option value="wg-bundle">WG-Probier-Bundle für 4 Personen (14,00 €)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="anzahl">Anzahl der Tickets *</label>
+          <input id="anzahl" name="anzahl" type="number" min="1" max="10" value="1" required>
+        </div>
+
+        <div class="field">
+          <label for="hinweise">Wünsche oder Hinweise (optional)</label>
+          <textarea id="hinweise" name="hinweise" rows="3" placeholder="Z. B. vegetarische Info oder Ankunftszeit"></textarea>
+        </div>
+
+        <div>
+          <button class="btn btn-primary" type="submit">Reservierung absenden</button>
+        </div>
+
+        <p id="form-rueckmeldung" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>KiezBite 2027</h2>
+        <p>Tickets &amp; Reservierung · <time datetime="2027-06-12">12. Juni 2027</time></p>
+      </div>
+      <nav aria-label="Footer-Navigation">
+        <a href="infos.html#impressum">Impressum &amp; Infos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("ticket-formular");
+      var meldung = document.getElementById("form-rueckmeldung");
+      if (!form || !meldung) return;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var nameInput = document.getElementById("vor-nachname");
+        var nameWert = nameInput && nameInput.value ? nameInput.value.trim() : "Gast";
+        meldung.textContent = "Danke, " + nameWert + "! Deine Reservierungsanfrage für KiezBite 2027 wurde lokal erfasst.";
+      });
+    })();
+  </script>
+</body>
+</html>
